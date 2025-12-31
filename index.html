@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Unzila ❤️</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+    body{
+      min-height:100vh;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      display:flex;align-items:center;justify-content:center;
+      color:white;overflow:hidden;
+    }/* floating hearts */
+.bg-heart{position:absolute;font-size:1.2rem;opacity:0.4;animation:floatUp 8s linear infinite;}
+@keyframes floatUp{from{transform:translateY(110vh) scale(.5);opacity:0;}20%{opacity:.5;}to{transform:translateY(-10vh) scale(1.2);opacity:0;}}
+
+.card{
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(14px);
+  padding:30px 25px;border-radius:24px;
+  text-align:center;width:90%;max-width:420px;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);
+  animation:popIn 1.6s ease;z-index:2;
+}
+@keyframes popIn{0%{transform:scale(.7);opacity:0;}60%{transform:scale(1.05);}100%{transform:scale(1);opacity:1;}}
+
+.glow-heart{font-size:3.2rem;animation:glowBeat 1.4s infinite;margin-bottom:10px;text-shadow:0 0 15px rgba(255,255,255,.8);}    
+@keyframes glowBeat{0%,100%{transform:scale(1);}50%{transform:scale(1.25);}}
+
+h1{font-size:2.3rem;margin-bottom:6px;}
+h2{font-size:1.4rem;margin-bottom:14px;color:#fffbe9;}
+p{font-size:1.05rem;line-height:1.7;margin-bottom:20px;}
+
+button{
+  border:none;padding:13px 26px;border-radius:30px;
+  background:linear-gradient(135deg,#fff,#ffe6eb);
+  color:#ff4f81;font-size:1rem;cursor:pointer;
+  transition:.3s;box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+button:hover{transform:translateY(-2px) scale(1.05);}
+
+/* love letter modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.6);
+  display:none;align-items:center;justify-content:center;z-index:5;
+}
+.letter{
+  background:#fff;color:#ff4f81;width:90%;max-width:380px;
+  border-radius:20px;padding:25px;text-align:center;
+  animation:letterOpen 1s ease;
+}
+@keyframes letterOpen{from{transform:scale(.5) rotateX(90deg);opacity:0;}to{transform:scale(1) rotateX(0);opacity:1;}}
+
+.letter h3{margin-bottom:10px;}
+.close{margin-top:15px;background:#ff4f81;color:white;}
+
+/* sparkles */
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:white;animation:sparkle 3.5s linear infinite;opacity:.8;}
+@keyframes sparkle{from{transform:translateY(-10vh) scale(.5);opacity:0;}30%{opacity:1;}to{transform:translateY(110vh) scale(1.2);opacity:0;}}
+
+  </style>
+</head>
+<body>  <!-- background music -->  <audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>  <div class="card">
+    <div class="glow-heart">❤️</div>
+    <h1>Happy Birthday</h1>
+    <h2>Unzila ✨</h2>
+    <p>
+      Unzila, tum meri zindagi ki sab se pyari dua ho 🌸<br>
+      Tumhari muskurahat meri duniya roshan kar deti hai 💖
+    </p>
+    <p><strong>— Tumhara Husband</strong></p>
+    <button onclick="openLetter()">Open Love Letter 💌</button>
+  </div>  <!-- love letter -->  <div class="overlay" id="overlay">
+    <div class="letter">
+      <h3>My Dearest Unzila ❤️</h3>
+      <p>
+        Tum meri zindagi ka sab se khoobsurat ehsaas ho.
+        Har pal tumhare sath ek naya khwab lagta hai.
+        Allah kare humesha tumhari zindagi muskurati rahe 🌹
+      </p>
+      <button class="close" onclick="closeLetter()">Close 💖</button>
+    </div>
+  </div>  <script>
+    function openLetter(){
+      document.getElementById('overlay').style.display='flex';
+      document.getElementById('bgm').play();
+    }
+    function closeLetter(){
+      document.getElementById('overlay').style.display='none';
+    }
+
+    const hearts=['❤️','💖','💕','💗'];
+    for(let i=0;i<20;i++){
+      const h=document.createElement('div');h.className='bg-heart';h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+      h.style.left=Math.random()*100+'vw';h.style.animationDelay=Math.random()*8+'s';document.body.appendChild(h);
+    }
+    for(let i=0;i<30;i++){
+      const s=document.createElement('div');s.className='sparkle';s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*4+'s';document.body.appendChild(s);
+    }
+  </script></body>
+</html>
